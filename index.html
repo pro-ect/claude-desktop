@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atelier Prompt — Artistic Image Prompt Generator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="grain-overlay"></div>
+
+    <header class="header">
+        <h1 class="logo">Atelier Prompt</h1>
+        <p class="tagline">Craft extraordinary visual narratives</p>
+    </header>
+
+    <main class="container">
+        <!-- Subject Input -->
+        <section class="panel subject-panel">
+            <label class="panel-label">Your Vision</label>
+            <textarea id="subject" placeholder="Describe your subject... (e.g., 'a solitary lighthouse keeper reading by candlelight')"></textarea>
+        </section>
+
+        <!-- Artistic Movement / Style -->
+        <section class="panel">
+            <label class="panel-label">Aesthetic Movement</label>
+            <div class="option-grid" id="aestheticMovement">
+                <button class="option-btn" data-category="aesthetic" data-value="Metaphysical painting in the style of Giorgio de Chirico, elongated shadows, mysterious piazzas, mannequin figures">Metaphysical</button>
+                <button class="option-btn" data-category="aesthetic" data-value="Suprematist composition, geometric abstraction, floating forms, Kazimir Malevich influence">Suprematist</button>
+                <button class="option-btn" data-category="aesthetic" data-value="Neue Sachlichkeit style, cold objectivity, hyperreal details, Otto Dix aesthetic">Neue Sachlichkeit</button>
+                <button class="option-btn" data-category="aesthetic" data-value="Orphism art style, prismatic colors, circular forms, simultaneous contrast, Robert Delaunay influence">Orphism</button>
+                <button class="option-btn" data-category="aesthetic" data-value="Rayonism style, dynamic rays of light, intersecting beams, Natalia Goncharova aesthetic">Rayonism</button>
+                <button class="option-btn" data-category="aesthetic" data-value="Tachisme gestural abstraction, spontaneous brushwork, raw emotional expression">Tachisme</button>
+                <button class="option-btn" data-category="aesthetic" data-value="Kinetic art aesthetic, optical illusions, movement suggestion, Bridget Riley patterns">Op Art</button>
+                <button class="option-btn" data-category="aesthetic" data-value="Gutai group aesthetic, material interaction, destructive creation, experimental Japanese avant-garde">Gutai</button>
+                <button class="option-btn" data-category="aesthetic" data-value="Transavanguardia style, neo-expressionist, mythological themes, Francesco Clemente influence">Transavanguardia</button>
+                <button class="option-btn" data-category="aesthetic" data-value="Fluxus intermedia aesthetic, anti-art, conceptual humor, everyday objects transformed">Fluxus</button>
+                <button class="option-btn" data-category="aesthetic" data-value="Arte Povera aesthetic, humble materials, earth and industrial elements, Giovanni Anselmo influence">Arte Povera</button>
+                <button class="option-btn" data-category="aesthetic" data-value="Mono-ha aesthetic, relationship between natural and industrial materials, Lee Ufan philosophy">Mono-ha</button>
+            </div>
+        </section>
+
+        <!-- Visual Treatment / Processing -->
+        <section class="panel">
+            <label class="panel-label">Alchemical Process</label>
+            <div class="option-grid" id="visualTreatment">
+                <button class="option-btn" data-category="process" data-value="cyanotype print, Prussian blue tones, sun-printed botanical ghosting, Anna Atkins aesthetic">Cyanotype</button>
+                <button class="option-btn" data-category="process" data-value="daguerreotype, silvered copper plate, mirror-like surface, ethereal Victorian ghosting">Daguerreotype</button>
+                <button class="option-btn" data-category="process" data-value="wet plate collodion, ambrotype glass negative, chemical artifacts, 19th century imperfections">Wet Collodion</button>
+                <button class="option-btn" data-category="process" data-value="platinum palladium print, infinite tonal range, matte surface, archival silver grays">Platinum Print</button>
+                <button class="option-btn" data-category="process" data-value="gum bichromate print, painterly texture, layered pigments, pictorialist softness">Gum Bichromate</button>
+                <button class="option-btn" data-category="process" data-value="risograph print, CMYK separation, halftone grain, slight misregistration, overprint effects">Risograph</button>
+                <button class="option-btn" data-category="process" data-value="chromogenic aberration, RGB channel splitting, prismatic edge bleeding">Chromatic Split</button>
+                <button class="option-btn" data-category="process" data-value="solarization Sabattier effect, tone reversal, Mackie lines, Man Ray aesthetic">Solarization</button>
+                <button class="option-btn" data-category="process" data-value="photogram rayograph, camera-less shadows, object impressions, luminous silhouettes">Photogram</button>
+                <button class="option-btn" data-category="process" data-value="infrared false color, chlorophyll glow, Wood effect, surreal vegetation">Infrared</button>
+                <button class="option-btn" data-category="process" data-value="cross-processed slide film, shifted hues, crushed blacks, hyper-saturated midtones">Cross Process</button>
+                <button class="option-btn" data-category="process" data-value="bleach bypass, desaturated, metallic highlights, increased grain, Seven film aesthetic">Bleach Bypass</button>
+            </div>
+        </section>
+
+        <!-- Lens Character -->
+        <section class="panel">
+            <label class="panel-label">Optical Character</label>
+            <div class="option-grid" id="lensCharacter">
+                <button class="option-btn" data-category="lens" data-value="Petzval lens, swirly bokeh, sharp center with optical swirl, 19th century portrait aesthetic">Petzval Swirl</button>
+                <button class="option-btn" data-category="lens" data-value="anamorphic 2x squeeze, horizontal lens flares, oval bokeh, cinemascope distortion">Anamorphic</button>
+                <button class="option-btn" data-category="lens" data-value="Lensbaby selective focus, tilt blur, ethereal sweet spot, dreamlike peripheral softness">Lensbaby Tilt</button>
+                <button class="option-btn" data-category="lens" data-value="Helios 44-2, vintage Soviet glass, clockwise bokeh swirl, radioactive thorium warmth">Helios Swirl</button>
+                <button class="option-btn" data-category="lens" data-value="large format 8x10, infinite depth of field, micro detail resolution, Ansel Adams zone system">Large Format</button>
+                <button class="option-btn" data-category="lens" data-value="split diopter, dual focus planes, Brian De Palma technique, impossible depth of field">Split Diopter</button>
+                <button class="option-btn" data-category="lens" data-value="monocle lens, single element aberrations, Pictorialist softness, impressionistic blur">Monocle</button>
+                <button class="option-btn" data-category="lens" data-value="macro probe lens, Laowa perspective, impossibly close, insect-eye view">Probe Macro</button>
+                <button class="option-btn" data-category="lens" data-value="tilt-shift miniature effect, selective focus plane, architectural correction, model village aesthetic">Tilt-Shift</button>
+                <button class="option-btn" data-category="lens" data-value="fresnel lens texture, concentric ring distortion, lighthouse optics">Fresnel</button>
+                <button class="option-btn" data-category="lens" data-value="pinhole camera, infinite depth, soft diffusion, vignette falloff, long exposure aesthetic">Pinhole</button>
+                <button class="option-btn" data-category="lens" data-value="crystal prism refraction, kaleidoscopic fracturing, rainbow spectrum dispersion">Prism Fracture</button>
+            </div>
+        </section>
+
+        <!-- Film Stock / Sensor -->
+        <section class="panel">
+            <label class="panel-label">Emulsion & Grain</label>
+            <div class="option-grid" id="filmStock">
+                <button class="option-btn" data-category="film" data-value="Kodak Aerochrome infrared film, magenta foliage, cyan skies, psychedelic landscape">Aerochrome</button>
+                <button class="option-btn" data-category="film" data-value="CineStill 800T tungsten, halation glow around highlights, cinema film aesthetic, red blooming">CineStill 800T</button>
+                <button class="option-btn" data-category="film" data-value="Ilford HP5 pushed 2 stops, high contrast black and white, visible grain structure">HP5 Pushed</button>
+                <button class="option-btn" data-category="film" data-value="Kodak Vision3 500T motion picture film, professional cinema color science, subtle grain">Vision3 Cinema</button>
+                <button class="option-btn" data-category="film" data-value="expired Polaroid film, unpredictable color shifts, chemical decay, instant film artifacts">Expired Polaroid</button>
+                <button class="option-btn" data-category="film" data-value="Fuji Velvia 50, hyper-saturated transparency, vivid greens, deep shadows, landscape film">Velvia Saturated</button>
+                <button class="option-btn" data-category="film" data-value="Lomography Redscale, inverted color layers, copper and amber tones, dystopian warmth">Redscale</button>
+                <button class="option-btn" data-category="film" data-value="Kodak Tri-X 400, classic photojournalism grain, rich midtones, documentary aesthetic">Tri-X Classic</button>
+                <button class="option-btn" data-category="film" data-value="Konica Infrared 750nm, deep black skies, glowing white vegetation, thermal vision">Konica IR</button>
+                <button class="option-btn" data-category="film" data-value="hand-tinted gelatin silver print, selective colorization, Victorian portrait aesthetic">Hand Tinted</button>
+                <button class="option-btn" data-category="film" data-value="Technicolor three-strip process, supersaturated primaries, Golden Age Hollywood glamour">Technicolor</button>
+                <button class="option-btn" data-category="film" data-value="orthochromatic film, no red sensitivity, pale skin, dark lips, silent era cinema">Orthochromatic</button>
+            </div>
+        </section>
+
+        <!-- Lighting Technique -->
+        <section class="panel">
+            <label class="panel-label">Illumination</label>
+            <div class="option-grid" id="lighting">
+                <button class="option-btn" data-category="lighting" data-value="chiaroscuro Caravaggio lighting, tenebrism, single source drama, baroque darkness">Tenebrism</button>
+                <button class="option-btn" data-category="lighting" data-value="Vermeer window light, soft north-facing diffusion, Dutch Golden Age interior glow">Vermeer Window</button>
+                <button class="option-btn" data-category="lighting" data-value="James Turrell installation light, ambient color fields, perception-altering luminescence">Turrell Ambient</button>
+                <button class="option-btn" data-category="lighting" data-value="bioluminescent glow, deep sea phosphorescence, organism light emission, Avatar aesthetic">Bioluminescent</button>
+                <button class="option-btn" data-category="lighting" data-value="practical lighting only, motivated sources, natural scene illumination, Barry Lyndon candlelight">Practical Only</button>
+                <button class="option-btn" data-category="lighting" data-value="Rembrandt triangle lighting, 45-degree key, shadowed eye socket, portrait master technique">Rembrandt</button>
+                <button class="option-btn" data-category="lighting" data-value="contre-jour backlighting, rim light halo, silhouette edge definition, lens flare bloom">Contre-Jour</button>
+                <button class="option-btn" data-category="lighting" data-value="split lighting, half-face shadow, dramatic bisection, duality symbolism">Split Shadow</button>
+                <button class="option-btn" data-category="lighting" data-value="volumetric god rays, atmospheric scattering, cathedral light shafts, crepuscular beams">God Rays</button>
+                <button class="option-btn" data-category="lighting" data-value="butterfly paramount lighting, glamour shadow under nose, 1940s Hollywood portrait">Butterfly Glamour</button>
+                <button class="option-btn" data-category="lighting" data-value="mixed color temperature lighting, sodium vapor and tungsten clash, urban night discord">Mixed Temp</button>
+                <button class="option-btn" data-category="lighting" data-value="luminogram light painting, long exposure traces, drawn with light, abstract choreography">Luminogram</button>
+            </div>
+        </section>
+
+        <!-- 3D & Dimensional -->
+        <section class="panel">
+            <label class="panel-label">Dimensional Form</label>
+            <div class="option-grid" id="dimensional">
+                <button class="option-btn" data-category="dimensional" data-value="diorama miniature, forced perspective, handcrafted scenery, museum display case aesthetic">Diorama</button>
+                <button class="option-btn" data-category="dimensional" data-value="claymation Laika Studios style, stop-motion texture, visible fingerprints in clay">Claymation</button>
+                <button class="option-btn" data-category="dimensional" data-value="low poly crystalline, faceted geometric surfaces, PlayStation 1 nostalgia">Low Poly Crystal</button>
+                <button class="option-btn" data-category="dimensional" data-value="voxel art, volumetric pixels, Minecraft aesthetic, cubic construction">Voxel</button>
+                <button class="option-btn" data-category="dimensional" data-value="isometric cutaway, architectural section, technical illustration, interior reveal">Isometric Section</button>
+                <button class="option-btn" data-category="dimensional" data-value="paper craft kirigami, folded paper sculpture, white on white shadows, Ingrid Siliakus">Paper Sculpture</button>
+                <button class="option-btn" data-category="dimensional" data-value="bronze casting patina, lost wax process, verdigris oxidation, Rodin sculptural form">Bronze Patina</button>
+                <button class="option-btn" data-category="dimensional" data-value="blown glass, murano translucency, internal light capture, molten form frozen">Blown Glass</button>
+                <button class="option-btn" data-category="dimensional" data-value="holographic projection, Pepper's ghost, volumetric display, transparent layering">Holographic</button>
+                <button class="option-btn" data-category="dimensional" data-value="carved ivory netsuke, Japanese miniature sculpture, intricate bone detail">Netsuke Carving</button>
+                <button class="option-btn" data-category="dimensional" data-value="wireframe mesh render, polygon construction lines, digital skeleton visible">Wireframe Mesh</button>
+                <button class="option-btn" data-category="dimensional" data-value="subsurface scattering wax, translucent skin, internal light diffusion, candle aesthetic">SSS Wax</button>
+            </div>
+        </section>
+
+        <!-- Composition / Frame -->
+        <section class="panel">
+            <label class="panel-label">Frame & Composition</label>
+            <div class="option-grid" id="composition">
+                <button class="option-btn" data-category="composition" data-value="Dutch angle, canted frame, psychological tension, expressionist cinema tilt">Dutch Angle</button>
+                <button class="option-btn" data-category="composition" data-value="bird's eye planometric view, flattened perspective, Wes Anderson overhead">Planometric</button>
+                <button class="option-btn" data-category="composition" data-value="worm's eye heroic perspective, monumental scale, looking upward, Soviet propaganda angle">Worm's Eye</button>
+                <button class="option-btn" data-category="composition" data-value="frame within frame, doorway composition, nested rectangles, voyeuristic depth">Nested Frame</button>
+                <button class="option-btn" data-category="composition" data-value="negative space dominance, minimalist isolation, breathing room, Zen emptiness">Negative Space</button>
+                <button class="option-btn" data-category="composition" data-value="panoramic letterbox 2.76:1, ultra-wide cinematic, Ben-Hur aspect ratio">Ultra Panavision</button>
+                <button class="option-btn" data-category="composition" data-value="quadriptych four-panel sequence, narrative progression, comic book storytelling">Quadriptych</button>
+                <button class="option-btn" data-category="composition" data-value="anamorphic squeeze artifacts, 4:3 to 2.39:1, horizontal stretch distortion">Squeeze Artifacts</button>
+                <button class="option-btn" data-category="composition" data-value="fisheye spherical distortion, 180-degree field of view, extreme barrel curvature">Fisheye Sphere</button>
+                <button class="option-btn" data-category="composition" data-value="central symmetry, Kubrick one-point perspective, obsessive balance, architectural axis">Kubrick Symmetry</button>
+                <button class="option-btn" data-category="composition" data-value="extreme close-up ECU, isolated detail, texture emphasis, intimate proximity">Extreme Close-Up</button>
+                <button class="option-btn" data-category="composition" data-value="establishing shot, vast landscape context, human scale reference, epic scope">Epic Establishing</button>
+            </div>
+        </section>
+
+        <!-- Texture & Surface -->
+        <section class="panel">
+            <label class="panel-label">Surface & Substrate</label>
+            <div class="option-grid" id="texture">
+                <button class="option-btn" data-category="texture" data-value="encaustic wax painting, layered beeswax medium, Jasper Johns texture">Encaustic</button>
+                <button class="option-btn" data-category="texture" data-value="fresco buon technique, wet plaster absorption, Renaissance wall painting, michelangelo chapel">Buon Fresco</button>
+                <button class="option-btn" data-category="texture" data-value="gold leaf gilding, Byzantine icon aesthetic, illuminated manuscript luxury">Gold Leaf</button>
+                <button class="option-btn" data-category="texture" data-value="craquelure aging cracks, old master canvas, museum patina, centuries of history">Craquelure</button>
+                <button class="option-btn" data-category="texture" data-value="washi paper texture, Japanese handmade fibers, translucent mulberry bark">Washi Paper</button>
+                <button class="option-btn" data-category="texture" data-value="velvet painting, black velvet substrate, Elvis kitsch, neon on darkness">Black Velvet</button>
+                <button class="option-btn" data-category="texture" data-value="scraperboard technique, white scratches on black, woodcut precision, Rockwell Kent">Scraperboard</button>
+                <button class="option-btn" data-category="texture" data-value="batik wax-resist, crackle patterns, Indonesian textile, dye bleeding">Batik Textile</button>
+                <button class="option-btn" data-category="texture" data-value="patinated copper, oxidized turquoise surface, Statue of Liberty green, weathered metal">Copper Patina</button>
+                <button class="option-btn" data-category="texture" data-value="mother of pearl iridescence, nacre shimmer, shell surface opalescence">Nacre</button>
+                <button class="option-btn" data-category="texture" data-value="terrazzo aggregate, embedded stone chips, polished concrete mosaic">Terrazzo</button>
+                <button class="option-btn" data-category="texture" data-value="impasto thick paint, Van Gogh brushwork, sculptural oil strokes, palette knife texture">Impasto</button>
+            </div>
+        </section>
+
+        <!-- Atmosphere / Mood -->
+        <section class="panel">
+            <label class="panel-label">Atmospheric Condition</label>
+            <div class="option-grid" id="atmosphere">
+                <button class="option-btn" data-category="atmosphere" data-value="liminal space, transitional emptiness, backrooms aesthetic, uncanny familiarity">Liminal</button>
+                <button class="option-btn" data-category="atmosphere" data-value="petrichor moment, after rain clarity, wet surfaces reflecting, ozone freshness">Petrichor</button>
+                <button class="option-btn" data-category="atmosphere" data-value="crepuscular twilight, magic hour extended, golden blue transition, Terrence Malick">Crepuscular</button>
+                <button class="option-btn" data-category="atmosphere" data-value="haar sea fog, coastal mist, visibility dissolving, Scottish atmosphere">Haar Mist</button>
+                <button class="option-btn" data-category="atmosphere" data-value="aurora borealis, northern lights, ionosphere shimmer, geomagnetic wonder">Aurora</button>
+                <button class="option-btn" data-category="atmosphere" data-value="dust storm sirocco, suspended particles, apocalyptic orange, Blade Runner 2049">Dust Storm</button>
+                <button class="option-btn" data-category="atmosphere" data-value="hoarfrost crystalline, frozen dew structures, ice crystal formations, winter morning">Hoarfrost</button>
+                <button class="option-btn" data-category="atmosphere" data-value="heat shimmer mirage, atmospheric distortion, desert wavering, thermal refraction">Heat Shimmer</button>
+                <button class="option-btn" data-category="atmosphere" data-value="theatrical haze, stage fog, volumetric density, concert atmosphere">Stage Haze</button>
+                <button class="option-btn" data-category="atmosphere" data-value="saudade melancholy, Portuguese longing, nostalgic absence, bittersweet presence">Saudade</button>
+                <button class="option-btn" data-category="atmosphere" data-value="mono no aware, Japanese transience awareness, cherry blossom impermanence">Mono no Aware</button>
+                <button class="option-btn" data-category="atmosphere" data-value="sublime terror, Romantic overwhelming nature, Caspar David Friedrich awe">The Sublime</button>
+            </div>
+        </section>
+
+        <!-- Color Palette -->
+        <section class="panel">
+            <label class="panel-label">Chromatic Palette</label>
+            <div class="option-grid" id="palette">
+                <button class="option-btn" data-category="palette" data-value="Zorn palette limited, yellow ochre, ivory black, vermillion, titanium white only">Zorn Limited</button>
+                <button class="option-btn" data-category="palette" data-value="split complementary tension, vibrating color boundaries, Albers interaction">Split Complement</button>
+                <button class="option-btn" data-category="palette" data-value="grisaille monochrome, gray value painting, trompe l'oeil sculpture imitation">Grisaille</button>
+                <button class="option-btn" data-category="palette" data-value="duochrome two-color restriction, high contrast pairing, graphic simplicity">Duochrome</button>
+                <button class="option-btn" data-category="palette" data-value="Yves Klein International Blue, ultramarine pigment, IKB monochrome">Klein Blue</button>
+                <button class="option-btn" data-category="palette" data-value="Vaporwave gradient, cyan magenta transitions, 80s sunset, digital nostalgia">Vaporwave</button>
+                <button class="option-btn" data-category="palette" data-value="terre verte underpainting, green earth shadows, Renaissance flesh tone foundation">Terre Verte</button>
+                <button class="option-btn" data-category="palette" data-value="Rothko color field, saturated bleeding edges, contemplative rectangles, spiritual depth">Rothko Field</button>
+                <button class="option-btn" data-category="palette" data-value="verdigris and rust, oxidation palette, decay beauty, wabi-sabi patina">Oxidation</button>
+                <button class="option-btn" data-category="palette" data-value="flesh and bone, anatomical pinks, calcium whites, medical illustration palette">Anatomical</button>
+                <button class="option-btn" data-category="palette" data-value="process CMYK visible, halftone dots, print registration marks, production aesthetic">CMYK Process</button>
+                <button class="option-btn" data-category="palette" data-value="ember glow gradient, dying fire colors, coal to flame transition">Ember Gradient</button>
+            </div>
+        </section>
+
+        <!-- Era / Period -->
+        <section class="panel">
+            <label class="panel-label">Temporal Lens</label>
+            <div class="option-grid" id="era">
+                <button class="option-btn" data-category="era" data-value="Weimar Republic aesthetic, 1920s Berlin, expressionist cabaret, decadent interwar">Weimar Era</button>
+                <button class="option-btn" data-category="era" data-value="Brutalist 1970s, concrete utopia, social housing optimism, raw material honesty">70s Brutalist</button>
+                <button class="option-btn" data-category="era" data-value="Y2K aesthetic, millennium tension, chrome and translucent plastic, iMac era">Y2K</button>
+                <button class="option-btn" data-category="era" data-value="Atomic Age optimism, 1950s futurism, Googie architecture, Space Age promise">Atomic Age</button>
+                <button class="option-btn" data-category="era" data-value="fin de siècle decadence, 1890s Vienna, Klimt gold, symbolist twilight">Fin de Siècle</button>
+                <button class="option-btn" data-category="era" data-value="Ukiyo-e Edo period, floating world, woodblock print, Japanese golden age">Edo Period</button>
+                <button class="option-btn" data-category="era" data-value="post-Soviet transitional, 1990s Eastern Bloc, economic shock, aesthetic limbo">Post-Soviet</button>
+                <button class="option-btn" data-category="era" data-value="Memphis Milano 1980s, Sottsass design, geometric pattern clash, postmodern playful">Memphis 80s</button>
+                <button class="option-btn" data-category="era" data-value="Medieval illumination, Gothic manuscript, marginalia creatures, devotional gold">Medieval</button>
+                <button class="option-btn" data-category="era" data-value="cyberpunk 2020s near-future, neon decay, corporate dystopia, rain-slicked streets">Near Cyberpunk</button>
+                <button class="option-btn" data-category="era" data-value="pre-Raphaelite Victorian, Rossetti romanticism, medieval revival, literary painting">Pre-Raphaelite</button>
+                <button class="option-btn" data-category="era" data-value="Solarpunk future, sustainable utopia, organic technology, green architecture">Solarpunk</button>
+            </div>
+        </section>
+
+        <!-- Generator Controls -->
+        <section class="controls-panel">
+            <div class="control-row">
+                <button id="randomize" class="control-btn">Serendipity</button>
+                <button id="clearAll" class="control-btn secondary">Clear All</button>
+            </div>
+        </section>
+
+        <!-- Output Panel -->
+        <section class="output-panel">
+            <label class="panel-label">Generated Prompt</label>
+            <div id="promptOutput" class="prompt-output"></div>
+            <div class="output-controls">
+                <button id="copyPrompt" class="control-btn">Copy to Clipboard</button>
+                <button id="regenerate" class="control-btn secondary">Shuffle Order</button>
+            </div>
+        </section>
+
+        <!-- Model Hints -->
+        <section class="panel hints-panel">
+            <label class="panel-label">Model-Specific Tips</label>
+            <div class="hints-grid">
+                <div class="hint-card">
+                    <h3>Midjourney v7</h3>
+                    <p>Short, high-signal phrases. Use <code>--stylize</code> (0-1000) to balance fidelity vs aesthetics. <code>--raw</code> for literal interpretation.</p>
+                </div>
+                <div class="hint-card">
+                    <h3>Stable Diffusion 3.5</h3>
+                    <p>Weighted keywords: <code>(term:1.2)</code> for emphasis. Use negative prompts for exclusions. 20+ sampling steps recommended.</p>
+                </div>
+                <div class="hint-card">
+                    <h3>DALL-E / GPT-4o</h3>
+                    <p>Conversational paragraphs work best. Iterate with follow-up edits. Strong at following compositional instructions.</p>
+                </div>
+                <div class="hint-card">
+                    <h3>Flux / Ideogram</h3>
+                    <p>Short, precise prompts. Excellent for typography. Specify exact text in quotes when needed.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>Research compiled from late 2025 AI art prompting techniques</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

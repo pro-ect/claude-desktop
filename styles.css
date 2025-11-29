@@ -1,0 +1,423 @@
+/* === Atelier Prompt — Artistic Image Prompt Generator === */
+
+:root {
+    /* Color Palette - Inspired by darkroom aesthetics */
+    --bg-deep: #0a0a0b;
+    --bg-surface: #12121a;
+    --bg-elevated: #1a1a24;
+    --bg-hover: #242430;
+
+    --text-primary: #e8e6e3;
+    --text-secondary: #9a9590;
+    --text-muted: #5a5550;
+
+    --accent-warm: #c4956a;
+    --accent-cool: #6a8fc4;
+    --accent-highlight: #d4a574;
+
+    --border-subtle: rgba(255, 255, 255, 0.06);
+    --border-active: rgba(196, 149, 106, 0.4);
+
+    /* Typography */
+    --font-display: 'Cormorant Garamond', Georgia, serif;
+    --font-mono: 'Space Mono', 'Courier New', monospace;
+
+    /* Spacing */
+    --space-xs: 0.25rem;
+    --space-sm: 0.5rem;
+    --space-md: 1rem;
+    --space-lg: 1.5rem;
+    --space-xl: 2rem;
+    --space-2xl: 3rem;
+
+    /* Transitions */
+    --transition-fast: 150ms ease;
+    --transition-medium: 300ms ease;
+}
+
+/* === Reset & Base === */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    line-height: 1.6;
+    color: var(--text-primary);
+    background-color: var(--bg-deep);
+    min-height: 100vh;
+    position: relative;
+}
+
+/* === Film Grain Overlay === */
+.grain-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+}
+
+/* === Header === */
+.header {
+    text-align: center;
+    padding: var(--space-2xl) var(--space-lg);
+    border-bottom: 1px solid var(--border-subtle);
+    background: linear-gradient(180deg, var(--bg-surface) 0%, var(--bg-deep) 100%);
+}
+
+.logo {
+    font-family: var(--font-display);
+    font-size: 2.5rem;
+    font-weight: 400;
+    letter-spacing: 0.15em;
+    color: var(--text-primary);
+    text-transform: uppercase;
+    margin-bottom: var(--space-sm);
+}
+
+.tagline {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-style: italic;
+    color: var(--text-secondary);
+    letter-spacing: 0.05em;
+}
+
+/* === Main Container === */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: var(--space-xl) var(--space-lg);
+}
+
+/* === Panels === */
+.panel {
+    margin-bottom: var(--space-xl);
+    padding: var(--space-lg);
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 2px;
+}
+
+.panel-label {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--accent-warm);
+    letter-spacing: 0.08em;
+    margin-bottom: var(--space-md);
+    padding-bottom: var(--space-sm);
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+/* === Subject Input === */
+.subject-panel textarea {
+    width: 100%;
+    min-height: 100px;
+    padding: var(--space-md);
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-style: italic;
+    color: var(--text-primary);
+    background: var(--bg-deep);
+    border: 1px solid var(--border-subtle);
+    border-radius: 2px;
+    resize: vertical;
+    transition: border-color var(--transition-medium);
+}
+
+.subject-panel textarea:focus {
+    outline: none;
+    border-color: var(--accent-warm);
+}
+
+.subject-panel textarea::placeholder {
+    color: var(--text-muted);
+    font-style: italic;
+}
+
+/* === Option Grid === */
+.option-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: var(--space-sm);
+}
+
+.option-btn {
+    padding: var(--space-sm) var(--space-md);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-subtle);
+    border-radius: 2px;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    text-align: left;
+    line-height: 1.4;
+}
+
+.option-btn:hover {
+    color: var(--text-primary);
+    background: var(--bg-hover);
+    border-color: var(--border-active);
+}
+
+.option-btn.selected {
+    color: var(--bg-deep);
+    background: var(--accent-warm);
+    border-color: var(--accent-highlight);
+}
+
+.option-btn.selected:hover {
+    background: var(--accent-highlight);
+}
+
+/* === Controls Panel === */
+.controls-panel {
+    margin-bottom: var(--space-xl);
+    padding: var(--space-lg);
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 2px;
+}
+
+.control-row {
+    display: flex;
+    gap: var(--space-md);
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.control-btn {
+    padding: var(--space-md) var(--space-xl);
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--bg-deep);
+    background: var(--accent-warm);
+    border: none;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.control-btn:hover {
+    background: var(--accent-highlight);
+    transform: translateY(-1px);
+}
+
+.control-btn.secondary {
+    color: var(--text-secondary);
+    background: transparent;
+    border: 1px solid var(--border-subtle);
+}
+
+.control-btn.secondary:hover {
+    color: var(--text-primary);
+    border-color: var(--accent-warm);
+    background: var(--bg-hover);
+}
+
+/* === Output Panel === */
+.output-panel {
+    margin-bottom: var(--space-xl);
+    padding: var(--space-lg);
+    background: var(--bg-surface);
+    border: 1px solid var(--accent-warm);
+    border-radius: 2px;
+}
+
+.prompt-output {
+    min-height: 120px;
+    padding: var(--space-lg);
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-style: italic;
+    line-height: 1.8;
+    color: var(--text-primary);
+    background: var(--bg-deep);
+    border: 1px solid var(--border-subtle);
+    border-radius: 2px;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+.prompt-output:empty::before {
+    content: 'Your crafted prompt will appear here...';
+    color: var(--text-muted);
+}
+
+.output-controls {
+    display: flex;
+    gap: var(--space-md);
+    justify-content: center;
+    margin-top: var(--space-lg);
+}
+
+/* === Hints Panel === */
+.hints-panel {
+    background: var(--bg-elevated);
+}
+
+.hints-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: var(--space-md);
+}
+
+.hint-card {
+    padding: var(--space-md);
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 2px;
+}
+
+.hint-card h3 {
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--accent-cool);
+    margin-bottom: var(--space-sm);
+}
+
+.hint-card p {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+}
+
+.hint-card code {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--accent-warm);
+    background: var(--bg-deep);
+    padding: 0.15em 0.4em;
+    border-radius: 2px;
+}
+
+/* === Footer === */
+.footer {
+    text-align: center;
+    padding: var(--space-xl) var(--space-lg);
+    border-top: 1px solid var(--border-subtle);
+    color: var(--text-muted);
+    font-size: 0.75rem;
+}
+
+/* === Animations === */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.panel {
+    animation: fadeIn 0.4s ease-out;
+}
+
+/* Stagger animation for panels */
+.panel:nth-child(1) { animation-delay: 0.05s; }
+.panel:nth-child(2) { animation-delay: 0.1s; }
+.panel:nth-child(3) { animation-delay: 0.15s; }
+.panel:nth-child(4) { animation-delay: 0.2s; }
+.panel:nth-child(5) { animation-delay: 0.25s; }
+.panel:nth-child(6) { animation-delay: 0.3s; }
+.panel:nth-child(7) { animation-delay: 0.35s; }
+.panel:nth-child(8) { animation-delay: 0.4s; }
+.panel:nth-child(9) { animation-delay: 0.45s; }
+.panel:nth-child(10) { animation-delay: 0.5s; }
+.panel:nth-child(11) { animation-delay: 0.55s; }
+
+/* === Selection Indicator === */
+.option-btn.selected::before {
+    content: '◆ ';
+    font-size: 0.6rem;
+}
+
+/* === Copy Success State === */
+.control-btn.copied {
+    background: #4a9c6d;
+}
+
+/* === Responsive === */
+@media (max-width: 768px) {
+    .logo {
+        font-size: 1.75rem;
+    }
+
+    .option-grid {
+        grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    }
+
+    .option-btn {
+        font-size: 0.7rem;
+        padding: var(--space-xs) var(--space-sm);
+    }
+
+    .hints-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .control-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .control-btn {
+        width: 100%;
+    }
+}
+
+/* === Scrollbar Styling === */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-deep);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--bg-hover);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--text-muted);
+}
+
+/* === Selection Color === */
+::selection {
+    background: var(--accent-warm);
+    color: var(--bg-deep);
+}
+
+/* === Focus States === */
+*:focus-visible {
+    outline: 2px solid var(--accent-warm);
+    outline-offset: 2px;
+}
